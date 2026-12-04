@@ -34,6 +34,9 @@ def _git(repo: str, *args: str) -> str:
     return out.stdout.strip() if out.returncode == 0 else ""
 
 
+SKIP_DIRS = {"node_modules", ".venv", "venv", "vendor", "__pycache__", ".tox", "dist", "build"}
+
+
 def find_repos(root: str, max_depth: int = 4) -> list[str]:
     """Return every directory under root that contains a .git entry."""
     root = os.path.abspath(root)
@@ -43,6 +46,7 @@ def find_repos(root: str, max_depth: int = 4) -> list[str]:
         if dirpath.count(os.sep) - root_depth > max_depth:
             dirnames[:] = []
             continue
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         if ".git" in dirnames:
             found.append(dirpath)
             dirnames.remove(".git")
