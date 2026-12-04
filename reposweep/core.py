@@ -23,7 +23,7 @@ class RepoStatus:
 
     @property
     def needs_attention(self) -> bool:
-        return self.dirty_files > 0 or self.ahead > 0
+        return self.dirty_files > 0 or self.ahead > 0 or self.behind > 0
 
 
 def _git(repo: str, *args: str) -> str:

@@ -81,3 +81,10 @@ class SkipDirsTest(unittest.TestCase):
             make_repo(os.path.join(tmp, "node_modules", "dep"))
             visible = make_repo(os.path.join(tmp, "proj"))
             self.assertEqual(find_repos(tmp), [visible])
+
+class BehindAttentionTest(unittest.TestCase):
+    def test_behind_repo_needs_attention(self):
+        from reposweep.core import RepoStatus
+        status = RepoStatus(path="/x", branch="main", dirty_files=0,
+                            ahead=0, behind=3, has_upstream=True)
+        self.assertTrue(status.needs_attention)
