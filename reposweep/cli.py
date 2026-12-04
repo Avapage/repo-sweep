@@ -19,6 +19,14 @@ from . import __version__
 
 def cmd_report(args: argparse.Namespace) -> int:
     rows = [s for s in scan(args.root, args.depth) if s.needs_attention]
+    if args.json:
+        import json
+        print(json.dumps([
+            {"path": s.path, "branch": s.branch, "dirty_files": s.dirty_files,
+             "ahead": s.ahead, "behind": s.behind, "has_upstream": s.has_upstream}
+            for s in rows
+        ], indent=2))
+        return 0
     for s in rows:
         upstream = "" if s.has_upstream else " (no upstream)"
         print(f"{s.path} branch:{s.branch} dirty:{s.dirty_files} ahead:{s.ahead} behind:{s.behind}{upstream}")
@@ -71,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--depth", type=int, default=4)
     parser.add_argument("--date", default="", help="devlog date, YYYY-MM-DD")
     parser.add_argument("--out", default="", help="devlog output file")
+    parser.add_argument("--json", action="store_true", help="report as JSON")
     args = parser.parse_args(argv)
     return {"report": cmd_report, "push": cmd_push, "devlog": cmd_devlog}[args.command](args)
 
