@@ -58,3 +58,19 @@ class CliTest(unittest.TestCase):
         )
         self.assertEqual(out.returncode, 0)
         self.assertIn("0.1.0", out.stdout)
+
+class ReportJsonTest(unittest.TestCase):
+    def test_report_json_is_valid_json(self):
+        import json as jsonlib
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = make_repo(os.path.join(tmp, "proj"))
+            with open(os.path.join(repo, "b.txt"), "w") as fh:
+                fh.write("new\n")
+            out = subprocess.run(
+                [sys.executable, "-m", "reposweep", "report", tmp, "--json"],
+                capture_output=True, text=True,
+                cwd=os.path.join(os.path.dirname(__file__), ".."),
+            )
+            data = jsonlib.loads(out.stdout)
+            self.assertEqual(len(data), 1)
+            self.assertEqual(data[0]["dirty_files"], 1)
