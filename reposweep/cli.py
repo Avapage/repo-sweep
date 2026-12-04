@@ -14,6 +14,7 @@ import sys
 from datetime import date
 
 from .core import scan, _git
+from . import __version__
 
 
 def cmd_report(args: argparse.Namespace) -> int:
@@ -65,6 +66,7 @@ def cmd_devlog(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="repo-sweep", description=__doc__)
     parser.add_argument("command", choices=["report", "push", "devlog"])
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("root", nargs="?", default=os.path.expanduser("~/workspace"))
     parser.add_argument("--depth", type=int, default=4)
     parser.add_argument("--date", default="", help="devlog date, YYYY-MM-DD")
