@@ -48,3 +48,13 @@ class FindReposTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class CliTest(unittest.TestCase):
+    def test_version_flag(self):
+        out = subprocess.run(
+            [sys.executable, "-m", "reposweep", "--version"],
+            capture_output=True, text=True,
+            cwd=os.path.join(os.path.dirname(__file__), ".."),
+        )
+        self.assertEqual(out.returncode, 0)
+        self.assertIn("0.1.0", out.stdout)
