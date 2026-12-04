@@ -74,3 +74,10 @@ class ReportJsonTest(unittest.TestCase):
             data = jsonlib.loads(out.stdout)
             self.assertEqual(len(data), 1)
             self.assertEqual(data[0]["dirty_files"], 1)
+
+class SkipDirsTest(unittest.TestCase):
+    def test_repo_inside_node_modules_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_repo(os.path.join(tmp, "node_modules", "dep"))
+            visible = make_repo(os.path.join(tmp, "proj"))
+            self.assertEqual(find_repos(tmp), [visible])
