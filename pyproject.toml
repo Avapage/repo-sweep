@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "repo-sweep"
-version = "0.1.0"
+version = "0.2.0"
 description = "Audit every git repository under a folder for dirty and unpushed work"
 readme = "README.md"
 requires-python = ">=3.10"

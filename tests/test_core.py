@@ -57,7 +57,8 @@ class CliTest(unittest.TestCase):
             cwd=os.path.join(os.path.dirname(__file__), ".."),
         )
         self.assertEqual(out.returncode, 0)
-        self.assertIn("0.1.0", out.stdout)
+        from reposweep import __version__
+        self.assertIn(__version__, out.stdout)
 
 class ReportJsonTest(unittest.TestCase):
     def test_report_json_is_valid_json(self):
